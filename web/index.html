@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Landscapes — Alpine Climate Verification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Grain overlay -->
+    <div class="grain"></div>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-topo"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow anim-fade" style="--delay: 0">Investigation</div>
+            <h1 class="hero-title">
+                <span class="anim-reveal" style="--delay: .15">Ghost</span>
+                <span class="anim-reveal" style="--delay: .3">Landscapes</span>
+            </h1>
+            <div class="hero-rule anim-grow" style="--delay: .5"></div>
+            <p class="hero-sub anim-fade" style="--delay: .6">
+                Using satellite imagery, snow cover records, and ground-station data to
+                fact-check climate misinformation across the European Alps.
+            </p>
+            <div class="hero-stats anim-fade" style="--delay: .8">
+                <div class="hero-stat">
+                    <span class="hero-stat-value" id="hero-coverage">0</span><span class="hero-stat-unit">%</span>
+                    <span class="hero-stat-label">of claims testable with Earth observation</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value" id="hero-sources">6</span>
+                    <span class="hero-stat-label">independent data sources cross-referenced</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value" id="hero-years">25</span><span class="hero-stat-unit">yr</span>
+                    <span class="hero-stat-label">of satellite records analyzed</span>
+                </div>
+            </div>
+            <div class="scroll-cue anim-fade" style="--delay: 1.2">
+                <span>Scroll to explore</span>
+                <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><path d="M8 4v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Location Selector -->
+    <nav class="loc-nav" id="loc-nav">
+        <div class="loc-nav-inner">
+            <div class="loc-nav-label">Select Location</div>
+            <div class="loc-tabs">
+                <button class="loc-tab active" data-location="mer_de_glace">
+                    <span class="loc-tab-flag">FR</span>
+                    <span class="loc-tab-name">Mer de Glace</span>
+                    <span class="loc-tab-elev">1,913 m</span>
+                </button>
+                <button class="loc-tab" data-location="aletsch">
+                    <span class="loc-tab-flag">CH</span>
+                    <span class="loc-tab-name">Aletsch Glacier</span>
+                    <span class="loc-tab-elev">3,140 m</span>
+                </button>
+                <button class="loc-tab" data-location="zugspitze">
+                    <span class="loc-tab-flag">DE</span>
+                    <span class="loc-tab-name">Zugspitze</span>
+                    <span class="loc-tab-elev">2,962 m</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Ghost Overlay Section -->
+        <section class="section ghost-section" id="ghost-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-number">01</span>
+                    <h2 class="section-title">Ghost Overlay</h2>
+                    <p class="section-desc">Historical glacier extent (red outline) vs. current satellite observation (blue). Drag the slider to reveal what has been lost.</p>
+                </div>
+                <div class="ghost-viewer">
+                    <div class="ghost-canvas" id="ghost-canvas">
+                        <img id="ghost-baseline" class="ghost-layer ghost-baseline-img" src="" alt="Historical glacier extent">
+                        <img id="ghost-current" class="ghost-layer ghost-current-img" src="" alt="Current glacier extent">
+                        <div class="ghost-divider" id="ghost-divider">
+                            <div class="ghost-divider-line"></div>
+                            <div class="ghost-divider-handle">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M6 10l3-4v8l-3-4zm8 0l-3-4v8l3-4z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="ghost-label-left">~2000 Baseline</div>
+                        <div class="ghost-label-right">Current</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GEE Satellite View Section -->
+        <section class="section gee-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-number">02</span>
+                    <h2 class="section-title">Satellite View</h2>
+                    <p class="section-desc">Google Earth Engine cloud-free Sentinel-2 composites. Before &amp; after comparison at 20m resolution.</p>
+                </div>
+                <div class="gee-comparison" id="gee-comparison">
+                    <div class="gee-pair">
+                        <div class="gee-card">
+                            <div class="gee-card-label">2016 BASELINE</div>
+                            <img id="gee-baseline" class="gee-img" src="" alt="S2 Baseline">
+                        </div>
+                        <div class="gee-arrow">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 16h20m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </div>
+                        <div class="gee-card">
+                            <div class="gee-card-label gee-card-label--current">2024 CURRENT</div>
+                            <img id="gee-current" class="gee-img" src="" alt="S2 Current">
+                        </div>
+                    </div>
+                    <div class="gee-source">Source: Copernicus Sentinel-2 L2A via Google Earth Engine &middot; SCL cloud masking &middot; Summer median composite</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NDSI Change Map Section -->
+        <section class="section ndsi-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-number">03</span>
+                    <h2 class="section-title">NDSI Change Map</h2>
+                    <p class="section-desc">Snow/ice change from 2016 to 2024 computed via Google Earth Engine. Red = loss, Blue = gain.</p>
+                </div>
+                <div class="ndsi-viewer">
+                    <img id="ndsi-change" class="ndsi-img" src="" alt="NDSI Change Map">
+                    <div class="ndsi-legend">
+                        <span class="ndsi-legend-loss">Ice/Snow Loss</span>
+                        <div class="ndsi-legend-bar"></div>
+                        <span class="ndsi-legend-gain">Ice/Snow Gain</span>
+                    </div>
+                    <div class="gee-source">Source: GEE NDSI difference (Sentinel-2 B03/B11) &middot; 2016 baseline &minus; 2024 current</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics Section -->
+        <section class="section metrics-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-number">04</span>
+                    <h2 class="section-title">Key Findings</h2>
+                    <p class="section-desc">Three independent tracks of evidence — satellite imagery, snow cover, and ground stations — all pointing in the same direction.</p>
+                </div>
+                <div class="metrics-row">
+                    <div class="metric" data-track="glacier">
+                        <div class="metric-icon">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 24L14 4l10 20H4z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M9 24l5-10 5 10" stroke="currentColor" stroke-width="1" opacity=".4"/></svg>
+                        </div>
+                        <div class="metric-track-label">Track A: Glacier Extent</div>
+                        <div class="metric-value" id="m-glacier">--</div>
+                        <div class="metric-unit">area change</div>
+                        <div class="metric-sub" id="m-glacier-sub"></div>
+                        <div class="metric-source">Sentinel-2 + RGI 7.0</div>
+                    </div>
+                    <div class="metric" data-track="snow">
+                        <div class="metric-icon">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M14 4v4m0 12v4M4 14h4m12 0h4m-3.07-6.93l-2.83 2.83m-8.2 8.2l-2.83 2.83m0-14.13l2.83 2.83m8.2 8.2l2.83 2.83" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </div>
+                        <div class="metric-track-label">Track B: Snow Persistence</div>
+                        <div class="metric-value" id="m-snow">--</div>
+                        <div class="metric-unit">days / decade</div>
+                        <div class="metric-sub" id="m-snow-sub"></div>
+                        <div class="metric-source">MOD10A1 (2000-2025)</div>
+                    </div>
+                    <div class="metric" data-track="temp">
+                        <div class="metric-icon">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="12" y="4" width="4" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="22" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+                        </div>
+                        <div class="metric-track-label">Track C: Ground Truth</div>
+                        <div class="metric-value" id="m-temp">--</div>
+                        <div class="metric-unit">&deg;C / decade</div>
+                        <div class="metric-sub" id="m-temp-sub"></div>
+                        <div class="metric-source">ECA&D station data</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="section charts-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-number">05</span>
+                    <h2 class="section-title">Evidence Charts</h2>
+                    <p class="section-desc">Detailed time-series analysis and sensitivity tests for the selected location.</p>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-label">Glacier Area Time Series</div>
+                        <img id="chart-glacier" class="chart-img" src="" alt="Glacier area time series">
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-label">Snow Persistence Trend</div>
+                        <img id="chart-snow" class="chart-img" src="" alt="Snow persistence trend">
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-label">Temperature Trend</div>
+                        <img id="chart-temp" class="chart-img" src="" alt="Temperature trend">
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-label">NDSI Threshold Sensitivity</div>
+                        <img id="chart-ndsi" class="chart-img" src="" alt="NDSI threshold sensitivity">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Claims Section -->
+        <section class="section claims-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-number">06</span>
+                    <h2 class="section-title">Claim Verdicts</h2>
+                    <p class="section-desc">Each claim tested against multi-source Earth observation evidence. Media reach data from GDELT.</p>
+                </div>
+                <div class="coverage-bar" id="coverage-bar"></div>
+                <div id="claims-list"></div>
+            </div>
+        </section>
+
+        <!-- Methodology Section -->
+        <section class="section method-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-number">07</span>
+                    <h2 class="section-title">Methodology &amp; Sources</h2>
+                </div>
+                <div class="method-grid">
+                    <div class="method-card">
+                        <div class="method-icon">S2</div>
+                        <div class="method-name">Sentinel-2 L2A</div>
+                        <div class="method-detail">10-20m multispectral imagery. NDSI computed from B03/B11. Cloud-masked via SCL band.</div>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">M1</div>
+                        <div class="method-name">MOD10A1.061</div>
+                        <div class="method-detail">Daily 500m snow cover from Terra MODIS. 25 years of continuous observation.</div>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">RG</div>
+                        <div class="method-name">RGI 7.0</div>
+                        <div class="method-detail">Randolph Glacier Inventory baseline outlines (~2000) for area change reference.</div>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">EC</div>
+                        <div class="method-name">ECA&D</div>
+                        <div class="method-detail">Blended daily temperature from European Climate Assessment stations.</div>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">CF</div>
+                        <div class="method-name">climate_fever</div>
+                        <div class="method-detail">726 climate claims with evidence labels. Filtered for Alpine relevance.</div>
+                    </div>
+                    <div class="method-card">
+                        <div class="method-icon">GD</div>
+                        <div class="method-name">GDELT DOC 2.0</div>
+                        <div class="method-detail">Global media monitoring. Article counts and sentiment per claim.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">Ghost Landscapes</div>
+            <div class="footer-sub">Alpine Climate Verification Toolkit</div>
+            <div class="footer-meta">
+                SpaceHacks 2026 &middot;
+                Sentinel-2 (Copernicus) &middot; MOD10A1 (NASA) &middot; RGI 7.0 (GLIMS) &middot; ECA&D &middot; GDELT &middot; climate_fever
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

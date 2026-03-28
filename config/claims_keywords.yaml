@@ -1,0 +1,56 @@
+primary_keywords:
+  - glacier
+  - ice
+  - snow
+  - Alps
+  - Alpine
+  - mountain
+  - temperature
+  - warming
+
+secondary_keywords:
+  - retreat
+  - melt
+  - permafrost
+  - snowfall
+  - snowpack
+  - frozen
+  - ice cap
+  - ice sheet
+
+location_keywords:
+  - Zugspitze
+  - Aletsch
+  - Mont Blanc
+  - Mer de Glace
+  - Dolomites
+  - Matterhorn
+  - Jungfrau
+
+german_keywords:
+  - Gletscher
+  - Schnee
+  - Alpen
+  - Erwärmung
+
+testability_categories:
+  TESTABLE_SATELLITE:
+    description: "Directly testable with Earth observation data (Tracks A/B)"
+    example_patterns:
+      - "glaciers are not retreating"
+      - "glaciers are growing"
+      - "snow cover has not changed"
+      - "snowfall is increasing"
+
+  TESTABLE_STATION:
+    description: "Testable with ground station data (Track C)"
+    example_patterns:
+      - "temperatures are not rising"
+      - "no warming trend"
+      - "cooling trend"
+
+  UNTESTABLE:
+    description: "Not testable with EO or station data"
+    example_patterns:
+      - "climate policy is ineffective"
+      - "economic impacts are overstated"

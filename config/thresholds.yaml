@@ -1,0 +1,16 @@
+ndsi:
+  primary: 0.4
+  sensitivity: [0.3, 0.4, 0.5]
+
+cloud_masking:
+  min_valid_pixel_fraction: 0.70
+  scl_exclude: [3, 8, 9, 10, 11]  # cloud_shadow, cloud_medium, cloud_high, cirrus, snow(optional)
+
+snow_persistence:
+  modis_ndsi_threshold: 40  # MOD10A1 uses 0-100 scale
+  hydrological_year_start_month: 10  # October
+
+climate_trends:
+  missing_value: -9999
+  min_years_for_trend: 15
+  lapse_rate_c_per_km: 6.5  # Standard atmospheric lapse rate

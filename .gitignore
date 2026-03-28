@@ -1,0 +1,39 @@
+# Environment and secrets
+.env
+.venv/
+
+# Python caches
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+
+# Build outputs and generated data
+data/
+dist/
+build/
+qgis_projects/exports/
+qgis_projects/*.qgs
+*.log
+
+# Deployment and local tool metadata
+.vercel/
+**/.vercel/
+.claude/
+web/.claude/
+
+# Presentation and archive artifacts
+*.zip
+*.pptx
+~$*.pptx
+PRESENTATION_SCRIPT.md
+
+# Local one-off helper scripts
+check_tasks.py
+debug_rgi.py
+fix_env.py
+run_test.py
+create_pptx.py

@@ -1,0 +1,43 @@
+# Core geospatial
+rasterio>=1.3
+geopandas>=0.14
+shapely>=2.0
+fiona>=1.9
+pyproj>=3.6
+
+# Array/data processing
+xarray>=2024.1
+numpy>=1.26
+pandas>=2.1
+scipy>=1.12
+netCDF4>=1.6
+dask[complete]>=2024.1
+
+# Satellite data access
+pystac-client>=0.7
+planetary-computer>=1.0
+odc-stac>=0.3
+requests>=2.31
+earthengine-api>=1.4
+
+# Visualization
+matplotlib>=3.8
+seaborn>=0.13
+folium>=0.15
+
+# Disinformation analysis
+datasets>=2.16
+
+# Report generation
+jinja2>=3.1
+
+# Notebook
+jupyterlab>=4.0
+ipywidgets>=8.1
+
+# Configuration
+pyyaml>=6.0
+python-dotenv>=1.0
+
+# Testing
+pytest>=7.4

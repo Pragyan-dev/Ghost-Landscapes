@@ -1,0 +1,49 @@
+locations:
+  mer_de_glace:
+    name: "Mer de Glace"
+    description: "Iconic glacier on Mont Blanc massif, France"
+    latitude: 45.8986
+    longitude: 6.9311
+    bbox: [6.89, 45.87, 6.97, 45.93]  # [west, south, east, north]
+    rgi_region: 11
+    ecad_station: "Chamonix"
+    country: "France"
+
+  aletsch:
+    name: "Aletsch Glacier"
+    description: "Largest glacier in the Alps, UNESCO World Heritage, Switzerland"
+    latitude: 46.4417
+    longitude: 8.0333
+    bbox: [7.95, 46.38, 8.12, 46.52]
+    rgi_region: 11
+    ecad_station: "Brig"
+    country: "Switzerland"
+
+  zugspitze:
+    name: "Zugspitze"
+    description: "Highest peak in Germany, snowfield/treeline analysis site"
+    latitude: 47.4211
+    longitude: 10.9853
+    bbox: [10.93, 47.39, 11.05, 47.45]
+    rgi_region: 11
+    ecad_station: "Zugspitze"
+    country: "Germany"
+
+sentinel2:
+  collection: "sentinel-2-l2a"
+  date_range: ["2016-01-01", "2025-12-31"]
+  summer_months: [7, 8, 9]  # Jul-Sep for glacier analysis
+  max_cloud_cover: 30
+  bands: ["B03", "B11", "SCL"]
+
+modis:
+  product: "MOD10A1.061"
+  layer: "NDSI_Snow_Cover"
+  date_range: ["2000-01-01", "2025-12-31"]
+
+rgi:
+  version: "7.0"
+  region: 11  # Central Europe
+
+ecad:
+  variables: ["TG", "RR"]  # Mean temperature, Precipitation
